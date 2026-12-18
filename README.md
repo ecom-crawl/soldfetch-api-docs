@@ -43,7 +43,7 @@ The API base URL is `https://soldfetch.com`. Data requests require a SoldFetch A
 | [`GET /v1/scrape/category`](https://soldfetch.com/docs/api-reference/category) | Search a category using `categoryId`. |
 | [`GET /v1/item/{itemId}`](https://soldfetch.com/docs/api-reference/item) | Retrieve details for one listing. |
 | [`GET /v1/capabilities`](https://soldfetch.com/v1/capabilities) | Check enabled marketplaces, operations, and limits without authentication. |
-| [`GET /usage`](https://soldfetch.com/docs/api-reference/usage) | Check remaining quota without consuming a monthly request. |
+| [`GET /usage`](https://soldfetch.com/docs/api-reference/usage) | Check your remaining allowance without using any quota. |
 
 Search supports `page` from 1 to 100 and `count` from 1 to 200. Keep your filters consistent between pages, deduplicate by marketplace and item ID, and stop when no new items are returned. See [pagination](https://soldfetch.com/docs/concepts/pagination) for the full stop conditions.
 

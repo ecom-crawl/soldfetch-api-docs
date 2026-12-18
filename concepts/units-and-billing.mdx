@@ -1,17 +1,23 @@
 ---
 title: "Usage and billing"
-description: "Understand what consumes your monthly allowance."
+description: "Check the one-time Basic allowance, compare monthly paid plans, and see which SoldFetch API requests count toward your workspace quota."
 ---
 
-| Plan | Monthly price (USD) | Included requests |
+Basic includes **100 free requests once per eligible workspace**. Unused requests carry over. The free allowance does not reset each month. Paid plans renew their allowances each monthly billing cycle.
+
+| Plan | Price (USD) | Included requests |
 | --- | ---: | ---: |
-| Basic | $0 | 100 |
-| Starter | $9 | 2,000 |
-| Growth | $29 | 10,000 |
-| Scale | $79 | 50,000 |
+| Basic | Free | 100 once |
+| Starter | $9/month | 2,000 per month |
+| Growth | $29/month | 10,000 per month |
+| Scale | $99/month | 50,000 per month |
 
-One successful search page or item lookup consumes one request. Cache hits and empty successful results also consume one. Failed requests and successful idempotent replays consume zero. Bulk searches charge each successful keyword; jobs charge each successful page.
+Self-service plans have hard caps and no automatic overage charges. Check [current pricing](https://soldfetch.com/pricing) before subscribing and [`GET /usage`](/api-reference/usage) for your remaining allowance.
 
-Plans have hard monthly caps. Check [current pricing](https://soldfetch.com/pricing) before subscribing and [`GET /usage`](/api-reference/usage) for your workspace allowance. Account usage and request-history endpoints do not consume monthly requests. MCP discovery does not consume data units.
+## What counts as a request
+
+- Each successful search page or item lookup uses one request, including cache hits and empty results.
+- Bulk searches use one request per successful keyword. Background jobs use one request per successful page.
+- Failed requests, successful idempotent replays, account usage and request history lookups, and MCP discovery use no requests.
 
 The `X-SoldFetch-Usage-Units` response header records usage for REST data responses. Quota is shared by API keys and interfaces in the same workspace.

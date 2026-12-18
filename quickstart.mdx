@@ -17,7 +17,7 @@ curl --fail-with-body --get 'https://soldfetch.com/v1/scrape' \
   -H 'Idempotency-Key: replace-with-a-unique-operation-id'
 ```
 
-A successful response contains `items`, pagination information, and data-quality metadata. This request consumes one monthly request, even if it returns fewer than 20 items or an empty successful result. Errors consume zero.
+A successful response contains `items`, pagination information, and data-quality metadata. Each successful page uses one request from your [plan allowance](/concepts/units-and-billing), even if the page is empty. Errors use no quota.
 
 ## Inspect a listing
 
@@ -30,4 +30,4 @@ curl --fail-with-body 'https://soldfetch.com/usage' \
   -H "Authorization: Bearer $SOLDFETCH_API_KEY"
 ```
 
-Usage lookups consume no monthly requests. See [authentication](/authentication), [pagination](/concepts/pagination), and the [examples repository](https://github.com/ricciflow-api/soldfetch-api-examples).
+Usage lookups use no quota. See [authentication](/authentication), [pagination](/concepts/pagination), and the [examples repository](https://github.com/ricciflow-api/soldfetch-api-examples).
